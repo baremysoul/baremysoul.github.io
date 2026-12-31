@@ -8,7 +8,7 @@ const root = path.join(__dirname, "..");
 
 // CHO PHÉP ẢNH TRONG BÀI VIẾT (mặc định sanitize-html sẽ xoá thẻ <img>)
 const sanitizeOptions = {
-  allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img"]),
+  allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "figure", "figcaption"]),
   allowedAttributes: {
     ...sanitizeHtml.defaults.allowedAttributes,
     a: ["href", "name", "target", "rel"],
@@ -24,7 +24,17 @@ const sanitizeOptions = {
 
 function renderMarkdown(text) {
   if (!text || !String(text).trim()) return "";
-  return sanitizeHtml(marked.parse(String(text)), sanitizeOptions);
+  // Tên ảnh có dấu cách vẫn hiển thị được
+  const src = String(text).replace(
+    /(!\[[^\]]*\]\()(\/images\/[^)"\n]+?)(\s+"[^"\n]*")?\)/g,
+    (m, a, url, title) => a + "<" + url + ">" + (title || "") + ")"
+  );
+  // Ảnh đứng riêng một dòng và có chú thích -> hiện chú thích dưới ảnh
+  const out = marked.parse(src).replace(
+    /<p>(<img [^>]*title="([^"]*)"[^>]*>)<\/p>/g,
+    "<figure>$1<figcaption>$2</figcaption></figure>"
+  );
+  return sanitizeHtml(out, sanitizeOptions);
 }
 
 // ĐỌC CÁC FILE MARKDOWN TRONG COLLECTION
