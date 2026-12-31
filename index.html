@@ -270,6 +270,11 @@ h1,h2,h3{font-family:'Playfair Display','Noto Serif KR',Georgia,serif;font-weigh
 .eyes.cover svg{display:block;width:78%;margin:0 auto}
 .eyes.cover .cv-go{position:static;font-size:13px;opacity:1}
 .cv-go b{display:block;font:italic 500 clamp(20px,2.6vw,30px) 'Playfair Display','Noto Serif KR',serif}
+.cv-top{align-items:center}.cv-top .cv-year{font-style:normal}
+.cv-win{background:#DCCEDF;padding:14px 16px 0}
+.cv-win::before,.cv-win::after{background-image:repeating-linear-gradient(#691D6955 0 2px,transparent 2px 24px),repeating-linear-gradient(90deg,#691D6955 0 2px,transparent 2px 22px)}
+.eyes.cover svg{width:80%;overflow:hidden}
+@media(max-width:600px){.eyes.cover svg{width:118%;margin-left:-9%}.cv-win{overflow:hidden}}
 </style>
 </head>
 <body>
@@ -469,7 +474,7 @@ const Eyes=({label})=>{
     return()=>{cancelAnimationFrame(raf);window.removeEventListener("pointermove",look);};
   },[]);
   const eye=(id,flip)=>html`
-    <g transform=${flip?"translate(880 0) scale(-1 1)":""}>
+    <g transform=${"translate("+(flip?512:368)+" 232) scale("+(flip?-.42:.42)+" .42) translate(-190 -140)"}>
       <clipPath id=${id}><path class="shape"/></clipPath>
       <g clipPath=${"url(#"+id+")"}>
         <rect width="380" height="300" fill="#F6F0F6"/>
@@ -482,19 +487,29 @@ const Eyes=({label})=>{
           </g>
         </g>
       </g>
-      <path class="lid" fill="none" stroke="#DCCEDF" strokeWidth="11" strokeLinecap="round"/>
-      <path class="lash" d="M70 110 L44 84 M112 82 L96 48 M162 66 L156 28" fill="none" stroke="#DCCEDF" strokeWidth="6" strokeLinecap="round"/>
-      <path d="M62 62 Q180 -12 322 56" fill="none" stroke="#DCCEDF" strokeWidth="7" strokeLinecap="round" opacity=".55"/>
+      <path class="lid" fill="none" stroke="#2A1530" strokeWidth="11" strokeLinecap="round"/>
+      <path class="lash" d="M70 110 L44 84 M112 82 L96 48 M162 66 L156 28" fill="none" stroke="#2A1530" strokeWidth="6" strokeLinecap="round"/>
+      <path d="M62 62 Q180 -12 322 56" fill="none" stroke="#2A1530" strokeWidth="7" strokeLinecap="round" opacity=".55"/>
     </g>`;
   return html`
     <section id="home" class="eyes cover" style=${{maxWidth:"none"}}>
-      <div class="cv-top"><span>Hàn Quốc học</span><span>한국학</span><span>${NAME}</span></div>
+      <div class="cv-top"><span>Hàn Quốc học</span><span class="cv-year">2027</span><span>${NAME}</span></div>
       <div>
-        <div class="cv-year">2027</div>
         <h2 class="cv-title">PORTFOLIO</h2>
       </div>
       <div class="cv-win">
-      <svg ref=${ref} viewBox="0 0 880 260" aria-hidden="true">${eye("eyeL",true)}${eye("eyeR",false)}</svg>
+      <svg ref=${ref} viewBox="0 0 880 400" aria-hidden="true">
+        <path d="M440 22 C290 22 236 130 232 250 C230 305 226 338 244 356 C272 376 320 368 344 344 L536 344 C560 368 608 376 636 356 C654 338 650 305 648 250 C644 130 590 22 440 22Z" fill="#2A1530"/>
+        <path d="M398 318 H482 V400 H398Z" fill="#F1CDBF"/>
+        <path d="M288 196 C288 90 592 90 592 196 C592 292 520 362 440 362 C360 362 288 292 288 196Z" fill="#FBE0D4"/>
+        <path d="M300 400 Q330 366 398 362 L440 400 L482 362 Q550 366 580 400Z" fill="#FFFFFF"/>
+        ${eye("eyeL",false)}${eye("eyeR",true)}
+        <path d="M278 216 C262 90 340 42 484 46 C452 122 382 164 278 216Z M484 46 C566 52 620 112 602 218 C560 180 508 124 484 46Z" fill="#2A1530"/>
+        <path d="M484 48 C470 90 440 122 404 144" fill="none" stroke="#691D69" strokeWidth="5" strokeLinecap="round"/>
+        <ellipse cx="335" cy="282" rx="24" ry="12" fill="#EE9FA8" opacity=".6"/><ellipse cx="545" cy="282" rx="24" ry="12" fill="#EE9FA8" opacity=".6"/>
+        <path d="M438 270 q8 10 -2 14" fill="none" stroke="#C9877A" strokeWidth="4" strokeLinecap="round"/>
+        <path d="M415 313 Q440 332 465 313" fill="none" stroke="#B4475F" strokeWidth="7" strokeLinecap="round"/>
+      </svg>
       </div>
       <a class="cv-go" href="#hello"><b>환영합니다</b>${label}</a>
       <div class="cv-bot"><a href=${LINKS.email}>mhien0795work@gmail.com</a><a href=${LINKS.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/mai-thi-thanh-hien</a></div>
