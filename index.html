@@ -257,6 +257,19 @@ h1,h2,h3{font-family:'Playfair Display','Noto Serif KR',Georgia,serif;font-weigh
 .blog-content figure{margin:22px 0;text-align:center}.blog-content figure img{margin:0 auto}
 .blog-content figcaption{font-size:13px;opacity:.7;margin-top:8px}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.pic{max-width:300px}.hero>.pic{order:0}}
+/* ===== v8: bìa portfolio 2027 ===== */
+.eyes.cover{justify-content:space-between;gap:20px;padding:96px 5vw 24px!important;background:linear-gradient(#DCCEDF,#FAF7FA 75%);color:#451145;text-align:center}
+.cv-top,.cv-bot{width:100%;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cv-top{font:italic 500 clamp(13px,1.8vw,22px) 'Playfair Display',serif}
+.cv-bot{font-size:13px}.eyes.cover .cv-bot a{position:static;font-size:13px}.eyes.cover .cv-bot a::after{content:none}
+.cv-year{font:400 clamp(20px,3vw,36px)/1 'Fraunces',serif;letter-spacing:.5em;padding-left:.5em}
+.cv-title{margin:0;font:600 clamp(48px,14vw,190px)/1 'Fraunces','Playfair Display',serif;letter-spacing:.01em;background:linear-gradient(100deg,#451145,#691D69 45%,#A96FAC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cv-win{position:relative;width:min(720px,100%);background:#451145;border:10px solid #691D69;border-radius:14px;box-shadow:0 0 0 2px #691D69,0 24px 40px -24px #451145;padding:26px 16px}
+.cv-win::before,.cv-win::after{content:"";position:absolute;top:0;bottom:0;width:9%;background:repeating-linear-gradient(#DCCEDF66 0 2px,transparent 2px 24px),repeating-linear-gradient(90deg,#DCCEDF66 0 2px,transparent 2px 22px)}
+.cv-win::before{left:0}.cv-win::after{right:0}
+.eyes.cover svg{display:block;width:78%;margin:0 auto}
+.eyes.cover .cv-go{position:static;font-size:13px;opacity:1}
+.cv-go b{display:block;font:italic 500 clamp(20px,2.6vw,30px) 'Playfair Display','Noto Serif KR',serif}
 </style>
 </head>
 <body>
@@ -474,9 +487,17 @@ const Eyes=({label})=>{
       <path d="M62 62 Q180 -12 322 56" fill="none" stroke="#DCCEDF" strokeWidth="7" strokeLinecap="round" opacity=".55"/>
     </g>`;
   return html`
-    <section id="home" class="eyes" style=${{maxWidth:"none",padding:0}}>
+    <section id="home" class="eyes cover" style=${{maxWidth:"none"}}>
+      <div class="cv-top"><span>Hàn Quốc học</span><span>한국학</span><span>${NAME}</span></div>
+      <div>
+        <div class="cv-year">2027</div>
+        <h2 class="cv-title">PORTFOLIO</h2>
+      </div>
+      <div class="cv-win">
       <svg ref=${ref} viewBox="0 0 880 260" aria-hidden="true">${eye("eyeL",true)}${eye("eyeR",false)}</svg>
-      <a href="#hello">${label}</a>
+      </div>
+      <a class="cv-go" href="#hello"><b>환영합니다</b>${label}</a>
+      <div class="cv-bot"><a href=${LINKS.email}>mhien0795work@gmail.com</a><a href=${LINKS.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/mai-thi-thanh-hien</a></div>
     </section>`;
 };
 
@@ -484,7 +505,6 @@ const Hero=({c})=>html`
   <section id="hello" class="hero">
     <div class="pic"><img src="/images/chan-dung.jpg" alt=${NAME}/><i aria-hidden="true">✦</i><i aria-hidden="true">✦</i></div>
     <div>
-      <div class="outline" aria-hidden="true"><span>PORTFOLIO</span><span>PORTFOLIO</span></div>
       <div class="sub">${c.hello}</div>
       <h1 class="fit" data-min="30"><span class="in"><span class="nl">${NAME}</span></span></h1>
       <p class="role fit" data-min="12"><span class="in">${c.role}</span></p>
@@ -759,7 +779,7 @@ function App(){
     <${Projects} c=${c} items=${projectPosts} loading=${projectsLoading} open=${setSelectedProject} lang=${lang}/>
     <${Blog} c=${c} posts=${posts} loading=${loading} open=${setSelectedPost} lang=${lang}/>
     <${Contact} c=${c}/>
-    <footer>© 2026 ${NAME}</footer>
+    <footer>© 2027 ${NAME}</footer>
     <${ArticleDetail} item=${selectedArticle} close=${()=>setSelectedArticle(null)} c=${c} lang=${lang}/>
     <${ArticleDetail} item=${selectedPost} close=${()=>setSelectedPost(null)} c=${c} lang=${lang}/>
     <${ProjectDetail} project=${selectedProject} close=${()=>setSelectedProject(null)} c=${c} lang=${lang}/>
